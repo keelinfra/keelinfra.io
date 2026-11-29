@@ -6,7 +6,7 @@ template = "matrix.html"
 
 [extra]
 matrix_data = "static/jenkins/upgrade-matrix/2.580.2/matrix.json"
-og_image = "/assets/social-preview-jenkins-upgrade-check.png"
+og_image = "/assets/social-preview-jenkins-upgrade.png"
 subtitle = "Rehearsed 2026-10-31 · 38 LTS lines · 100 and 300 plugins · 328 Jenkins starts"
 +++
 
@@ -160,7 +160,7 @@ The rows behind both tables are published as JSON:
 [matrix.json](/jenkins/upgrade-matrix/2.580.2/matrix.json),
 one row per starting line and plugin count (76 rows). Every table since 2.580.1, with the plan and
 summary for each row, is also on the
-[matrix branch](https://github.com/keelinfra/jenkins-upgrade-check/tree/matrix). Each row has the starting `core`, the
+[matrix branch](https://github.com/keelinfra/jenkins-upgrade/tree/matrix). Each row has the starting `core`, the
 result of replacing only the core (`asIs`), and the `stops` of the tested path in order, each
 with its `core` and the `java` it ran on.
 
@@ -185,6 +185,6 @@ which stops your upgrade needs, which Java each one runs on, which plugins fail 
 stop, and which split-out plugins it is missing. This is free: real plugin lists are how we
 test the rehearsal.
 
-Or run it yourself: the table was made with [jenkins-upgrade-check](/jenkins/upgrade-check/),
+Or run it yourself: the table was made with [jenkins-upgrade](/jenkins/upgrade/),
 which plans the stops for your plugin list, rehearses each one in a container, and after the
 real upgrade says whether to keep it or roll back.

@@ -8,14 +8,14 @@ aliases = ["/cra/"]
 ## Report a vulnerability
 
 Email [hello@keelinfra.io](mailto:hello@keelinfra.io?subject=Security%20report) with the name of
-the tool in the subject: Agent8 or jenkins-upgrade-check. Say what is affected and the release,
+the tool in the subject: Agent8 or jenkins-upgrade. Say what is affected and the release,
 how to reproduce it, and what an attacker gains. Please don't open public issues for security
 reports.
 
 We answer within two business days, agree on a fix and a disclosure date with you, and credit you
 in the release notes unless you prefer not to be named. Each tool's full policy:
 [Agent8](https://github.com/keelinfra/agent8/blob/main/SECURITY.md) ·
-[jenkins-upgrade-check](https://github.com/keelinfra/jenkins-upgrade-check/blob/main/SECURITY.md).
+[jenkins-upgrade](https://github.com/keelinfra/jenkins-upgrade/blob/main/SECURITY.md).
 
 **Out of scope:** vulnerabilities in Jenkins, its agent (remoting) or a plugin. The Jenkins project
 fixes those: report them at [jenkins.io/security](https://www.jenkins.io/security/). When a fix in
@@ -23,7 +23,7 @@ remoting affects Agent8, Agent8 ships it in a new release.
 
 ## Supported versions
 
-Agent8 and jenkins-upgrade-check are supported until at least 31 December 2031, and security
+Agent8 and jenkins-upgrade are supported until at least 31 December 2031, and security
 updates are free, for everyone. Fixes ship in a new release; rerun `install.sh` to get it. When a
 fix ships we publish a GitHub security advisory saying who is affected and what to do.
 
@@ -34,7 +34,7 @@ updates.
 
 Every release carries `sha256sums.txt`, and the install scripts check it before they install
 anything. Agent8 releases since 17 October 2026 also carry a CycloneDX SBOM and signed
-build-provenance and SBOM attestations, and jenkins-upgrade-check's release workflow attaches the
+build-provenance and SBOM attestations, and jenkins-upgrade's release workflow attaches the
 same. To check a file came unmodified from the repository's public
 release workflow:
 
@@ -55,7 +55,7 @@ puts security duties on whoever places software on the EU market. Its reporting 
 11 September 2026; the rest from 11 December 2027. Open source published without commercial
 activity is outside it, but selling support for it counts (recital 15). keelinfra sells services
 for Agent8 and Jenkins upgrades, so we treat ourselves as the manufacturer of Agent8 and
-jenkins-upgrade-check. Both are default-class products (not listed in Annex III).
+jenkins-upgrade. Both are default-class products (not listed in Annex III).
 
 - **SBOM and signed provenance with every release**, as above.
 - **Free security updates** until at least 31 December 2031, with a public advisory for each fix.

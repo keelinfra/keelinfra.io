@@ -1,24 +1,26 @@
 +++
-title = "jenkins-upgrade-check"
+title = "jenkins-upgrade"
 description = "Plan a Jenkins upgrade, rehearse it on a copy of your controller, and know within minutes of the real upgrade whether to keep it or roll back, and why. Free and open source (Apache-2.0), one static binary."
-path = "jenkins/upgrade-check"
+path = "jenkins/upgrade"
+aliases = ["/jenkins/upgrade-check/"]
 template = "page.html"
 
 [extra]
-og_image = "/assets/social-preview-jenkins-upgrade-check.png"
+og_image = "/assets/social-preview-jenkins-upgrade.png"
 subtitle = "Free and open source (Apache-2.0) · one static binary · the rehearsal needs Docker"
 +++
 
 Most upgrades only need the answer in the [upgrade matrix](/jenkins/upgrade-matrix/): which LTS
 lines can go straight to 2.580.2, which stops the others need, and the Java for each, with the
-data as JSON that you or an AI agent can follow. jenkins-upgrade-check is the tool that made
+data as JSON that you or an AI agent can follow. jenkins-upgrade is the tool that made
 it; use it when you want the same rehearsal for your own plugin list and configuration.
 
 **For the people who run a Jenkins controller and have put off upgrading it.**
-jenkins-upgrade-check works out the path to the version you want, rehearses it on a copy of
+jenkins-upgrade works out the path to the version you want, rehearses it on a copy of
 your controller, and after the real upgrade says GO or ROLL BACK, and why. Nothing is installed
-on the controller. Source, install and every option:
-[github.com/keelinfra/jenkins-upgrade-check](https://github.com/keelinfra/jenkins-upgrade-check).
+on the controller. It was called jenkins-upgrade-check until 0.2.0; the old command still
+works. Source, install and every option:
+[github.com/keelinfra/jenkins-upgrade](https://github.com/keelinfra/jenkins-upgrade).
 
 ## Why rehearse
 
@@ -57,13 +59,13 @@ on too old a Java. The window took 4 to 6 minutes, and every failure was caught 
 On Linux or macOS:
 
 ```sh
-curl -fsSL https://github.com/keelinfra/jenkins-upgrade-check/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/keelinfra/jenkins-upgrade/releases/latest/download/install.sh | sh
 ```
 
 It checks the download against the release's SHA-256 sums before installing. Windows has an
-`.exe` on the [releases page](https://github.com/keelinfra/jenkins-upgrade-check/releases).
+`.exe` on the [releases page](https://github.com/keelinfra/jenkins-upgrade/releases).
 Security updates are free until at least 31 December 2031
-([security policy](https://github.com/keelinfra/jenkins-upgrade-check/blob/main/SECURITY.md)).
+([security policy](https://github.com/keelinfra/jenkins-upgrade/blob/main/SECURITY.md)).
 
 ## What it does not cover
 
@@ -86,4 +88,4 @@ Jenkins.instance.pluginManager.plugins.sort { it.shortName }.each { println "${i
 We rehearse your upgrade with it and reply in writing: the stops, the Java for each, and which
 plugins fail where. This is free. For help with the upgrade itself, write to the same address.
 Bugs and questions about the tool go to
-[GitHub issues](https://github.com/keelinfra/jenkins-upgrade-check/issues).
+[GitHub issues](https://github.com/keelinfra/jenkins-upgrade/issues).

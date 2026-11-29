@@ -16,7 +16,7 @@ cover the controller side.
 **Ask in public first.** Bugs and questions go to the GitHub issues of
 [Agent8](https://github.com/keelinfra/agent8/issues),
 [Extended Security](https://github.com/keelinfra/jenkins-extended-security/issues) or
-[jenkins-upgrade-check](https://github.com/keelinfra/jenkins-upgrade-check/issues). An answer
+[jenkins-upgrade](https://github.com/keelinfra/jenkins-upgrade/issues). An answer
 there helps the next person with the same hosts, and a fix lands in the next release.
 
 The questions that come up most:

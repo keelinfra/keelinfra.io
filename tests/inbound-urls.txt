@@ -29,6 +29,7 @@
 /jenkins/pricing/
 /jenkins/upgrade-matrix/
 /jenkins/upgrade-check/
+/jenkins/upgrade/
 /blog/keycloak-critical-fix-no-release/
 /blog/keycloak-26-7-3-cve-triage/
 /jenkins/upgrade-matrix/2.580.1/
