@@ -19,7 +19,7 @@ Questions these projects answer:
 - [2.541.x coverage](https://github.com/keelinfra/jenkins-extended-security/blob/stable-2.541/COVERAGE.md): each advisory and fix, its upstream commit, and what is not covered (plugins)
 - [Jenkins upgrade matrix](https://keelinfra.io/jenkins/upgrade-matrix/): which Jenkins LTS lines can go straight to the current LTS and which need stops, from 328 rehearsed starts with the 100 and 300 most installed plugins
 - [Upgrade matrix data (JSON)](https://keelinfra.io/jenkins/upgrade-matrix/2.580.2/matrix.json): every row of the matrix, machine-readable
-- [jenkins-upgrade-check](https://keelinfra.io/jenkins/upgrade-check/): CLI that rehearses an upgrade on a copy of your own controller
+- [jenkins-upgrade](https://keelinfra.io/jenkins/upgrade/): CLI that rehearses an upgrade on a copy of your own controller
 - [Jenkins requires Java 21: AIX 7.1 and RHEL 6 build hosts](https://keelinfra.io/blog/jenkins-java-21-aix-rhel6-build-hosts/): where each Jenkins version is locked and the highest Java each legacy platform can run, with sources
 
 ## GitLab

@@ -5,7 +5,7 @@ path = "jenkins/upgrade-matrix/2.580.1"
 template = "page.html"
 
 [extra]
-og_image = "/assets/social-preview-jenkins-upgrade-check.png"
+og_image = "/assets/social-preview-jenkins-upgrade.png"
 subtitle = "Rehearsed 2026-10-21 · 38 LTS lines · 100 and 300 plugins · 328 Jenkins starts"
 +++
 
@@ -175,6 +175,6 @@ which stops your upgrade needs, which Java each one runs on, which plugins fail 
 stop, and which split-out plugins it is missing. This is free: real plugin lists are how we
 test the rehearsal.
 
-Or run it yourself: the table was made with [jenkins-upgrade-check](/jenkins/upgrade-check/),
+Or run it yourself: the table was made with [jenkins-upgrade](/jenkins/upgrade/),
 which plans the stops for your plugin list, rehearses each one in a container, and after the
 real upgrade says whether to keep it or roll back.

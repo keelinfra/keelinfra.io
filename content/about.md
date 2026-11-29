@@ -20,7 +20,7 @@ the open, and maps the way to the current release.
 
 <ol class="principles">
 <li><strong>Tested, not promised.</strong> No claim ships without a test behind it: a public CI run, a published measurement, or a rehearsal you can run yourself. Where a platform is tested by hand and not in CI (AIX, Solaris, HP-UX), the page says so. The <a href="/evidence/">evidence page</a> lists every claim and its proof.</li>
-<li><strong>All open source.</strong> Agent8, Extended Security and aix-runner are MIT; jenkins-upgrade-check is Apache-2.0. No open-core split, no gated features, no relicensing.</li>
+<li><strong>All open source.</strong> Agent8, Extended Security and aix-runner are MIT; jenkins-upgrade is Apache-2.0. No open-core split, no gated features, no relicensing.</li>
 <li><strong>Your machines, your data.</strong> Nothing phones home. If keelinfra stopped tomorrow, nothing you run would stop: the code and the build scripts are public, so you can keep it going yourself.</li>
 </ol>
 
