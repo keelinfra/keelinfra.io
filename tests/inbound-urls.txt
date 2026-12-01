@@ -33,5 +33,6 @@
 /blog/keycloak-critical-fix-no-release/
 /blog/keycloak-26-7-3-cve-triage/
 /jenkins/upgrade-matrix/2.580.1/
+/jenkins/upgrade-matrix/2.580.2/
 /cra/
 /.well-known/security.txt
