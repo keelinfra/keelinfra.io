@@ -1,42 +1,47 @@
 +++
-title = "Which Jenkins LTS lines can go straight to 2.580.2"
-description = "We started Jenkins 328 times: every LTS line from 2.60.3 to 2.568.3, with the 100 and the 300 most installed plugins, upgraded to 2.580.2 by replacing only the core and in steps. From 2.401.3 a core-only upgrade loaded every plugin. From 2.346.3 or older it never did, because 2.580.2 no longer ships the plugins that were split out of core."
+title = "Which Jenkins LTS lines can go straight to 2.580.3"
+description = "We started Jenkins 328 times: every LTS line from 2.60.3 to 2.568.3, with the 100 and the 300 most installed plugins, upgraded to 2.580.3 by replacing only the core and in steps. From 2.401.3 a core-only upgrade loaded every plugin. From 2.346.3 or older it never did, because 2.580.3 no longer ships the plugins that were split out of core."
 path = "jenkins/upgrade-matrix"
 template = "matrix.html"
 
 [extra]
-matrix_data = "static/jenkins/upgrade-matrix/2.580.2/matrix.json"
+matrix_data = "static/jenkins/upgrade-matrix/2.580.3/matrix.json"
 og_image = "/assets/social-preview-jenkins-upgrade.png"
-subtitle = "Rehearsed 2026-10-31 · 38 LTS lines · 100 and 300 plugins · 328 Jenkins starts"
+subtitle = "Rehearsed 2026-11-30 · 38 LTS lines · 100 and 300 plugins · 328 Jenkins starts"
 +++
 
 **Short answer.** If your controller is on 2.401.3 or newer, replacing only the war, the
-package or the image with 2.580.2 loaded all of the 300 most installed plugins. On 2.346.3 or
+package or the image with 2.580.3 loaded all of the 300 most installed plugins. On 2.346.3 or
 older it never did: plugins failed to load, and with 300
 plugins 12 of those 21 lines did not start at all. Going in steps, through 2.346.3, 2.462.3 and 2.541.3 and
-changing Java on the way, loaded every plugin from every line. 2.580.2 needs Java 21, on the
+changing Java on the way, loaded every plugin from every line. 2.580.3 needs Java 21, on the
 controller and on the agents.
 
 <!-- matrix-strip -->
 
-**New in 2.580.2.** It is a security release: the
-[2026-10-28 advisory](https://www.jenkins.io/security/advisory/2026-10-28/) covers 2.580.1 and
-earlier. We ran the whole table again on 2026-10-31 and every one of the 76 rows came out the
-same as for 2.580.1: the same lines fail with a core-only upgrade, and the same steps load every
-plugin. The only difference: most paths now end with one more plugin, `auth-commons`, which newer
-plugin releases pull in. If you are already on 2.580.1, replacing the core is enough.
-The [2.580.1 table](/jenkins/upgrade-matrix/2.580.1/) is kept for reference.
+**New in 2.580.3.** It came out on 2026-11-25 with dependency updates only; the
+[changelog](https://www.jenkins.io/changelog-stable/#v2.580.3) lists no security fix for core.
+The same day's [plugin advisory](https://www.jenkins.io/security/advisory/2026-11-25/) matters
+more: it fixes sandbox bypasses in Pipeline: Groovy and Script Security, rated high, so update
+plugins after you replace the core. We ran the whole table again on 2026-11-30 and every one of
+the 76 rows came out the same as for 2.580.2. The only difference: with 300 plugins, the paths
+from 2.401.3 on end with one more plugin, `nimbus-jose-jwt-api`, which newer plugin releases
+pull in. The plan for each row now also lists deprecated plugins: 33 of the 319 plugins on the
+2.568.3 path are marked deprecated, 19 of them Blue Ocean plugins. They still load on 2.580.3.
+If you are already on 2.580.2, replacing the core and updating plugins is enough.
+Earlier tables are kept for reference: [2.580.2](/jenkins/upgrade-matrix/2.580.2/) and
+[2.580.1](/jenkins/upgrade-matrix/2.580.1/).
 
 **Since 2.580.1.** Jenkins
 [2.574](https://www.jenkins.io/changelog/#v2.574) and
 [2.577](https://www.jenkins.io/changelog/#v2.577) took the plugins that were split out of
 core out of the war. Before, an upgraded controller installed the ones it was missing from
 its own war. Jenkins does not download them when it starts, so a controller older than 2.356
-comes up on 2.580.2 without `instance-identity`, and older ones also without `sshd` and the
+comes up on 2.580.3 without `instance-identity`, and older ones also without `sshd` and the
 JavaMail plugins. This happens even when the update center is reachable: we repeated the
 upgrade to 2.580.1 from 2.346.3 and 2.277.4 with network access and got the same failure. If yours is on
 2.356 or older, upgrade to an LTS that still bundles them (2.568.3 or earlier) first, update
-your plugins there, and only then go to 2.580.2. Copying in `instance-identity` alone is not
+your plugins there, and only then go to 2.580.3. Copying in `instance-identity` alone is not
 enough: it needs a newer `bouncycastle-api` too.
 
 ## How we tested
@@ -47,7 +52,7 @@ enough: it needs a newer `bouncycastle-api` too.
   usage statistics (March 2026, 234,780 controllers), each at the newest release that line
   could load. The 38 lines cover 79.1% of those controllers.
 - **Rehearsals:** every controller was started without network in the official image three
-  ways: as it is, with only the core replaced by 2.580.2, and at every stop of the stepped
+  ways: as it is, with only the core replaced by 2.580.3, and at every stop of the stepped
   path with the plugin versions for that stop. The upgrades start Jenkins as an upgrade from
   the previous version, not as a new install. A plugin counts as failing when Jenkins does not
   load it, and as loading partly when some of its extensions fail to load.
@@ -65,60 +70,60 @@ enough: it needs a newer `bouncycastle-api` too.
 - **2.89.4 to 2.150.3:** about 120 of 305 plugins failed after a core-only upgrade, mostly on
   dependency cycles between plugins that were split out of core.
 - **In steps:** with the plugin versions for each stop, plus the split-out plugins each stop
-  needs, every line reached 2.580.2 with every plugin loaded, with 100 and with 300 plugins.
+  needs, every line reached 2.580.3 with every plugin loaded, with 100 and with 300 plugins.
 - **The Java for a stop is not always the one you would pick.** At the 2.346.3 stop the gradle
   plugin needs Java 11, not Java 8. The update center does not publish plugins' minimum Java;
   only the plugin's own manifest has it.
 
 ## 300 most installed plugins
 
-| From | Controllers | Before the upgrade | Core only → 2.580.2 | Steps | After the steps |
+| From | Controllers | Before the upgrade | Core only → 2.580.3 | Steps | After the steps |
 |---|---|---|---|---|---|
-| 2.60.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.73.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.89.4 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.107.3 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.121.3 | 0.1% | ✅ all load | ⚠️ 122 fail, 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.138.4 | 0.2% | ✅ all load | ⚠️ 126 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.150.3 | 0.2% | ✅ all load | ⚠️ 127 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.164.3 | 0.3% | ✅ all load | ❌ does not start (1 fail, 10 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.176.4 | 0.4% | ✅ all load | ❌ does not start (1 fail, 9 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.190.3 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.204.6 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.222.4 | 0.5% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.235.5 | 0.5% | ✅ all load | ❌ does not start (7 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.249.3 | 0.5% | ✅ all load | ❌ does not start (7 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.263.4 | 0.7% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.277.4 | 0.5% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.289.3 | 0.7% | ⚠️ 97 fail | ⚠️ 97 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.303.3 | 0.7% | ⚠️ 98 fail | ⚠️ 98 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.319.3 | 0.9% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.332.4 | 1.4% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.346.3 | 2.2% | ✅ all load | ❌ does not start (2 load partly) | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.361.4 | 0.7% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.375.4 | 0.8% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.387.3 | 1.3% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.401.3 | 1.0% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.414.3 | 1.2% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.426.3 | 2.6% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.440.3 | 2.1% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.452.4 | 2.2% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.462.3 | 3.7% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.479.3 | 3.5% | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.492.3 | 4.2% | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.504.3 | 4.7% | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.516.3 | 5.7% | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.528.3 | 11.6% | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.541.3 | 23.2% | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.555.3 | – | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
-| 2.568.3 | – | ✅ all load | ✅ all load | 2.580.2 (Java 21) | ✅ all load |
+| 2.60.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.73.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.89.4 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.107.3 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.121.3 | 0.1% | ✅ all load | ⚠️ 122 fail, 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.138.4 | 0.2% | ✅ all load | ⚠️ 126 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.150.3 | 0.2% | ✅ all load | ⚠️ 127 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.164.3 | 0.3% | ✅ all load | ❌ does not start (1 fail, 10 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.176.4 | 0.4% | ✅ all load | ❌ does not start (1 fail, 9 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.190.3 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.204.6 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.222.4 | 0.5% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.235.5 | 0.5% | ✅ all load | ❌ does not start (7 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.249.3 | 0.5% | ✅ all load | ❌ does not start (7 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.263.4 | 0.7% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.277.4 | 0.5% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.289.3 | 0.7% | ⚠️ 97 fail | ⚠️ 97 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.303.3 | 0.7% | ⚠️ 98 fail | ⚠️ 98 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.319.3 | 0.9% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.332.4 | 1.4% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.346.3 | 2.2% | ✅ all load | ❌ does not start (2 load partly) | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.361.4 | 0.7% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.375.4 | 0.8% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.387.3 | 1.3% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.401.3 | 1.0% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.414.3 | 1.2% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.426.3 | 2.6% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.440.3 | 2.1% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.452.4 | 2.2% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.462.3 | 3.7% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.479.3 | 3.5% | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.492.3 | 4.2% | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.504.3 | 4.7% | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.516.3 | 5.7% | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.528.3 | 11.6% | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.541.3 | 23.2% | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.555.3 | – | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
+| 2.568.3 | – | ✅ all load | ✅ all load | 2.580.3 (Java 21) | ✅ all load |
 
 ## 100 most installed plugins
 
 From 2.361.4 on, all 100 loaded before the upgrade, after a core-only upgrade and after the
 steps. The lines before it:
 
-| From | Controllers | Before the upgrade | Core only → 2.580.2 | After the steps |
+| From | Controllers | Before the upgrade | Core only → 2.580.3 | After the steps |
 |---|---|---|---|---|
 | 2.60.3 | <0.1% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
 | 2.73.3 | <0.1% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
@@ -157,7 +162,7 @@ steps. The lines before it:
 ## Use the data
 
 The rows behind both tables are published as JSON:
-[matrix.json](/jenkins/upgrade-matrix/2.580.2/matrix.json),
+[matrix.json](/jenkins/upgrade-matrix/2.580.3/matrix.json),
 one row per starting line and plugin count (76 rows). Every table since 2.580.1, with the plan and
 summary for each row, is also on the
 [matrix branch](https://github.com/keelinfra/jenkins-upgrade/tree/matrix). Each row has the starting `core`, the
