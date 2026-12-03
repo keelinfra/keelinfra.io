@@ -50,6 +50,11 @@ the run to 2.580.2 on 2026-10-31 came out the same):
    On ROLL BACK you restore the backup and the old version, and since no build ran on the new
    version, nothing is lost.
 
+Not upgrading yet? **check** reads the same plugin list or snapshot and says what to do about
+the plugins you run today: the security advisories that affect them and the release that fixes
+each, the deprecated and withdrawn plugins and what replaces each, and the plugins up for
+adoption or without a release in two years. With `--fail-on` it exits 1, for a CI job.
+
 We tested the runbook end to end on a simulated controller (2.346.3, about 300 plugins, jobs,
 folders and an agent): the normal upgrade, a forgotten plugin step, a missing plugin and an agent
 on too old a Java. The window took 4 to 6 minutes, and every failure was caught and named.
