@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block jsonld %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Extended Security for Jenkins 2.541.x","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","url":"https://keelinfra.io/jenkins/2.541/","codeRepository":"https://github.com/keelinfra/jenkins-extended-security","license":"https://opensource.org/licenses/MIT","offers":[{"@type":"Offer","name":"Builds","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Support plan, per organisation per year","price":"1900","priceCurrency":"EUR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Extended Security for Jenkins 2.541.x","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","url":"https://keelinfra.io/jenkins/2.541/","codeRepository":"https://github.com/keelinfra/jenkins-extended-security","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 {% endblock %}
 {% block content %}
 {%- set repo = "https://github.com/keelinfra/jenkins-extended-security" -%}
@@ -16,8 +16,7 @@
       <p class="tagline">Jenkins 2.541.3 on Java 17, with the core security fixes released after it.</p>
       <p class="sub" style="margin-top:14px;font-size:17px">2.541.3 is the last Jenkins LTS that runs
       on Java 17, and upstream stopped fixing it when 2.555.1 came out on 2026-04-15. These builds
-      carry the core fixes from every advisory since, built in public and free to use. Teams that
-      have to show an auditor who maintains it can add a yearly support plan.</p>
+      carry the core fixes from every advisory since, built in public and free to use.</p>
       <div class="chips">
         <span class="chip ok">Released · 2.541.3-k5</span>
         <span class="chip">Free · MIT</span>
@@ -25,7 +24,7 @@
       </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ repo }}/releases/latest">Download</a>
-        <a class="btn btn-ghost" href="#plan">Support plan</a>
+        <a class="btn btn-ghost" href="{{ branch }}/COVERAGE.md">What it covers</a>
       </div>
     </div>
     <div class="window">
@@ -70,8 +69,7 @@
   <div class="wrap">
     <div class="kicker">Free for everyone</div>
     <h2 style="max-width:26ch">The builds, the evidence and the record are public</h2>
-    <p class="lead">Everything below is MIT-licensed and needs no account, form or email. The
-    support plan does not change the build: plan holders run the same WAR as everyone else.</p>
+    <p class="lead">Everything below is MIT-licensed and needs no account, form or email.</p>
     <ul class="checks check-grid" style="margin-top:28px">
       <li>A WAR and a Docker image for amd64 and arm64 that runs like the official one</li>
       <li>Each fix listed with its upstream commit and any change from upstream</li>
@@ -80,55 +78,21 @@
       <li>An OpenVEX file that tells Trivy and Grype which advisories are fixed</li>
       <li>Every release measured against that target in a public record</li>
     </ul>
-  </div>
-</section>
-
-<section id="plan" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="kicker">Support plan</div>
-    <h2 style="max-width:28ch">The same builds, with the promise in writing</h2>
-    <p class="lead">For teams whose scanner, auditor or customer asks who maintains the Jenkins
-    they run. One price a year for the whole organisation, however many controllers run the
-    line.</p>
-    <div class="svc">
-      <div class="card">
-        <h3>Support plan for 2.541.x</h3>
-        <div class="price">&euro;1,900 <small>per organisation, per year</small></div>
-        <ul>
-          <li><b>A signed statement for each release</b> for your audit file: the advisories it
-          fixes, the patch for each, and how to verify the build. A PDF, with the OpenVEX file.</li>
-          <li><b>Notice on advisory day</b>: what a Jenkins advisory means for 2.541.x, and when
-          the release will land.</li>
-          <li><b>A release within 7 days</b> of a core advisory, as a term of the agreement
-          instead of a target.</li>
-          <li><b>Two plugin fixes a year</b> backported on request, for plugins whose fix needs a
-          newer core (<a class="textlink" href="{{ branch }}/COVERAGE.md#plugins">current list</a>).</li>
-          <li><b>Six months' notice</b> if the line is ever going to stop.</li>
-          <li><b>An invoice</b> from a seller in the EU.</li>
-        </ul>
-        {% set cta_href = "mailto:" ~ config.extra.email ~ "?subject=Support%20plan%20for%20Jenkins%202.541.x" -%}
-        {% set cta_label = "Ask for the agreement" -%}
-        {% set cta_class = "btn btn-primary" -%}
-        {% include "partials/mail_cta.html" %}
+    <div class="teaser" id="agreement">
+      <div class="t-main">
+        <h3>Need it in writing?</h3>
+        <p>If an auditor or a customer needs a signed statement of what each release fixes, or a
+        written support agreement for the line, email us. The build stays the same one everyone
+        downloads.</p>
       </div>
-      <div class="card">
-        <h3>What the plan is not</h3>
-        <ul>
-          <li>Not a different build. Plan holders and everyone else download the same WAR and
-          image.</li>
-          <li>Not work on your servers. No logins, no on-call, no upgrades done for you.</li>
-          <li>Not an official Jenkins product. The Jenkins project and its security team do not
-          cover these builds.</li>
-          <li>Not a reason to stay. The way off 2.541.x is Java 21 and the current LTS; the
-          <a class="textlink" href="/jenkins/upgrade-matrix/">upgrade matrix</a> shows which
-          paths load every plugin.</li>
-        </ul>
-        <p class="note">A short email with your organisation's name is
-        enough to start. The agreement comes back as a one-page PDF.</p>
-      </div>
+      {% set cta_href = "mailto:" ~ config.extra.email ~ "?subject=Jenkins%202.541.x%20in%20writing" -%}
+      {% set cta_label = "Email us" -%}
+      {% set cta_class = "btn btn-ghost" -%}
+      {% include "partials/mail_cta.html" %}
     </div>
   </div>
 </section>
+
 
 <section id="scanners">
   <div class="wrap">
@@ -167,16 +131,16 @@
         Report problems on its <a href="{{ repo }}/issues">GitHub issues</a>.</p>
       </div>
       <div>
-        <h3>Why pay if the builds are free?</h3>
-        <p>You don't need to for the builds. The plan is for when someone needs it in writing: an
-        auditor asking who patches the software, a customer contract, or a team that wants a
-        named release date on advisory day.</p>
+        <h3>How long will the line be maintained?</h3>
+        <p>As long as it is needed. <a href="{{ repo }}/blob/main/PROMISES.md">PROMISES.md</a>
+        says what is promised and records every release against it; on 2027-11-15 each promise
+        is checked against what happened.</p>
       </div>
       <div>
         <h3>Are plugins patched?</h3>
         <p>No. Most plugin fixes since 2.541.3 still install on it, so update plugins as usual.
         The ones that need a newer core are <a href="{{ branch }}/COVERAGE.md#plugins">listed</a>;
-        plan holders can ask for two of those a year.</p>
+        if you depend on one, open an issue.</p>
       </div>
       <div>
         <h3>How do I check a build?</h3>
