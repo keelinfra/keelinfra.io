@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block jsonld %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Extended Security for Jenkins 2.541.x","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","url":"https://keelinfra.io/jenkins/2.541/","codeRepository":"https://github.com/keelinfra/jenkins-extended-security","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+{% endblock %}
+{% block content %}
+{%- set repo = "https://github.com/keelinfra/jenkins-extended-security" -%}
+{%- set branch = repo ~ "/blob/stable-2.541" -%}
+<header class="hero">
+  <div class="wrap hero-split">
+    <div>
+      <div class="product-id">
+        <div class="tile sm" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <span class="repo">keelinfra / jenkins-extended-security</span>
+      </div>
+      <h1 style="margin-top:20px">Extended Security for Jenkins 2.541.x</h1>
+      <p class="tagline">Jenkins 2.541.3 on Java 17, with the core security fixes released after it.</p>
+      <p class="sub" style="margin-top:14px;font-size:17px">2.541.3 is the last Jenkins LTS that runs
+      on Java 17, and upstream stopped fixing it when 2.555.1 came out on 2026-04-15. These builds
+      carry the core fixes from every advisory since, built in public and free to use.</p>
+      <div class="chips">
+        <span class="chip ok">Released · 2.541.3-k5</span>
+        <span class="chip">Free · MIT</span>
+        <span class="chip">Not an official Jenkins release</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ repo }}/releases/latest">Download</a>
+        <a class="btn btn-ghost" href="{{ branch }}/COVERAGE.md">What it covers</a>
+      </div>
+    </div>
+    <div class="window">
+      <div class="bar"><i></i><i></i><i></i><span>scan · jenkins.war 2.541.3-k5</span></div>
+<pre class="term"><span class="c"># core advisories the build already fixes</span>
+<span class="p">$</span> trivy rootfs jenkins.war
+  jenkins-core 2.541.3-k5    10
+  commons-lang 2.6            1
+  spring-web 6.2.19           1    <span class="c">12 findings</span>
+
+<span class="c"># with the release's OpenVEX file</span>
+<span class="p">$</span> trivy rootfs jenkins.war \
+    --vex jenkins.war.openvex.json
+  commons-lang 2.6            1
+  spring-web 6.2.19           1    <span class="c">2, both in COVERAGE.md</span></pre>
+    </div>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap proof-in">
+    <a class="proof-item" href="{{ branch }}/COVERAGE.md">
+      <div class="n">40 core fixes</div>
+      <div class="d">from the 4 advisories since 2.541.3, each with its upstream commit →</div>
+    </a>
+    <a class="proof-item" href="{{ repo }}/blob/main/PROMISES.md#record">
+      <div class="n">0&ndash;2 days</div>
+      <div class="d">from advisory to release, every release so far →</div>
+    </a>
+    <a class="proof-item" href="{{ repo }}#build">
+      <div class="n">Reproducible</div>
+      <div class="d">build.sh on the same commit gives the same WAR →</div>
+    </a>
+    <a class="proof-item" href="#scanners">
+      <div class="n">12 &rarr; <span>2</span></div>
+      <div class="d">scanner findings with the OpenVEX file →</div>
+    </a>
+  </div>
+</div>
+
+<section id="free">
+  <div class="wrap">
+    <div class="kicker">Free for everyone</div>
+    <h2 style="max-width:26ch">The builds, the evidence and the record are public</h2>
+    <p class="lead">Everything below is MIT-licensed and needs no account, form or email.</p>
+    <ul class="checks check-grid" style="margin-top:28px">
+      <li>A WAR and a Docker image for amd64 and arm64 that runs like the official one</li>
+      <li>Each fix listed with its upstream commit and any change from upstream</li>
+      <li>A release within 7 days of a core advisory, as a public target</li>
+      <li>A checksum, a CycloneDX SBOM and Sigstore attestations for every release</li>
+      <li>An OpenVEX file that tells Trivy and Grype which advisories are fixed</li>
+      <li>Every release measured against that target in a public record</li>
+    </ul>
+    <div class="teaser" id="agreement">
+      <div class="t-main">
+        <h3>Need it in writing?</h3>
+        <p>If an auditor or a customer needs a signed statement of what each release fixes, or a
+        written support agreement for the line, email us. The build stays the same one everyone
+        downloads.</p>
+      </div>
+      {% set cta_href = "mailto:" ~ config.extra.email ~ "?subject=Jenkins%202.541.x%20in%20writing" -%}
+      {% set cta_label = "Email us" -%}
+      {% set cta_class = "btn btn-ghost" -%}
+      {% include "partials/mail_cta.html" %}
+    </div>
+  </div>
+</section>
+
+
+<section id="scanners">
+  <div class="wrap">
+    <div class="kicker">Scanners</div>
+    <h2 style="max-width:30ch">What a scanner sees, measured on 2.541.3-k5</h2>
+    <p class="lead">Scanners match <code>jenkins-core</code> by version number, so they report
+    core advisories that these builds have fixed. Each release ships
+    <code>jenkins.war.openvex.json</code>, which marks those CVEs as fixed and nothing else.
+    Findings on 2026-12-08:</p>
+    <div class="table-scroll">
+    <table class="status-table">
+      <thead><tr><th>Scanner</th><th>Stock 2.541.3</th><th>2.541.3-k5</th><th>2.541.3-k5 with the OpenVEX file</th></tr></thead>
+      <tbody>
+        <tr><td>Trivy 0.77.0</td><td class="mono">30</td><td class="mono">12</td><td class="mono">2</td></tr>
+        <tr><td>Grype 0.122.1</td><td class="mono">68</td><td class="mono">50</td><td class="mono">40</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The 2 left in both scanners are a Spring Framework and a commons-lang advisory
+    that core does not reach; <a class="textlink" href="{{ branch }}/COVERAGE.md#other-dependencies">COVERAGE.md</a>
+    explains each. Grype's other 38 are in plugins bundled inside the WAR, which you update from
+    the update center like any plugin. Scanners do not report the 2026-08-05, 2026-09-02 and
+    2026-10-28 core advisories at all yet, on stock 2.541.3 either: the advisory databases they
+    read have no GHSA entries for them.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions teams ask first</h2>
+    <div class="faq">
+      <div>
+        <h3>Is this an official Jenkins release?</h3>
+        <p>No. It is an independent build of Jenkins 2.541.3 with backported fixes. It is not
+        covered by Jenkins security advisories, CVE assignments or the Jenkins security team.
+        Report problems on its <a href="{{ repo }}/issues">GitHub issues</a>.</p>
+      </div>
+      <div>
+        <h3>How long will the line be maintained?</h3>
+        <p>As long as it is needed. <a href="{{ repo }}/blob/main/PROMISES.md">PROMISES.md</a>
+        says what is promised and records every release against it; on 2027-11-15 each promise
+        is checked against what happened.</p>
+      </div>
+      <div>
+        <h3>Are plugins patched?</h3>
+        <p>No. Most plugin fixes since 2.541.3 still install on it, so update plugins as usual.
+        The ones that need a newer core are <a href="{{ branch }}/COVERAGE.md#plugins">listed</a>;
+        if you depend on one, open an issue.</p>
+      </div>
+      <div>
+        <h3>How do I check a build?</h3>
+        <p><code>sha256sum -c sha256sums.txt</code>, then <code>gh attestation verify jenkins.war
+        --repo keelinfra/jenkins-extended-security</code>. Or rebuild it: <code>build.sh</code> on
+        the same commit gives a byte-identical WAR.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
