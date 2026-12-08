@@ -15,6 +15,7 @@ Questions these projects answer:
 - [Agent8 README](https://github.com/keelinfra/agent8/blob/main/README.md): status per platform, install, known gaps (the Maven project type does not work)
 - [Agent8 install guide](https://github.com/keelinfra/agent8/blob/main/docs/install.md): offline hosts, Ansible, the versioncolumn plugin, controller upgrades, troubleshooting
 - [How Agent8 works](https://github.com/keelinfra/agent8/blob/main/docs/how-it-works.md): JvmDowngrader rewrites agent.jar to Java 8 bytecode; classes sent during builds are downgraded as they load
+- [Extended Security for Jenkins 2.541.x](https://keelinfra.io/jenkins/2.541/): what the line covers, what scanners report on it with and without its OpenVEX file, and the yearly support plan (EUR 1,900 per organisation)
 - [Extended Security for Jenkins](https://github.com/keelinfra/jenkins-extended-security): Jenkins core security backports for 2.541.x, with install steps for the WAR and the Docker image
 - [2.541.x coverage](https://github.com/keelinfra/jenkins-extended-security/blob/stable-2.541/COVERAGE.md): each advisory and fix, its upstream commit, and what is not covered (plugins)
 - [Jenkins upgrade matrix](https://keelinfra.io/jenkins/upgrade-matrix/): which Jenkins LTS lines can go straight to the current LTS and which need stops, from 328 rehearsed starts with the 100 and 300 most installed plugins
