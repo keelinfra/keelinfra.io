@@ -67,8 +67,21 @@ enough: it needs a newer `bouncycastle-api` too.
   `SshCommandFactory` from 2.277.4. Then Jenkins cannot inject the extensions that need them
   and stops. Which extension stops it varies between runs: Bitbucket Server Integration,
   Kubernetes Credentials Provider or Git.
-- **2.89.4 to 2.150.3:** about 120 of 305 plugins failed after a core-only upgrade, mostly on
-  dependency cycles between plugins that were split out of core.
+- **2.89.4 to 2.176.4: an old `trilead-api`.** About 120 of 305 plugins failed after a
+  core-only upgrade from 2.89.4 to 2.150.3, and 2.164.3 and 2.176.4 did not start. Every
+  dependency cycle in those logs runs through `trilead-api`. Controllers on these lines have
+  1.0.1 or 1.0.3, older than 1.0.4, the version it had when it was split out of core. Jenkins
+  then adds dependencies from it to `jaxb` and `jdk-tool`, which depend back on it, and turns
+  off every plugin in the cycle. One of them is `script-security`, and most of the others
+  need it. Before 2.577, the war replaced the old `trilead-api`.
+- **The fix is to replace three files before you start the new core.** Copy `trilead-api` 1.0.4
+  or newer into `$JENKINS_HOME/plugins`. With only that change, the 304 plugins of the 2.150.3
+  row and the 108 of the 2.121.3 row with 100 plugins all loaded on 2.580.3. The 2.176.4 row
+  with 300 plugins also needed `instance-identity` and a newer `bouncycastle-api`, as above;
+  with all three, Jenkins started and all 305 plugins loaded. We checked this by starting
+  2.580.3 on a new `JENKINS_HOME` with each row's plugins, not as a full upgrade, and only on
+  these three rows. The old core cannot install `trilead-api` 1.0.4 itself, because it needs
+  2.184 or newer.
 - **In steps:** with the plugin versions for each stop, plus the split-out plugins each stop
   needs, every line reached 2.580.3 with every plugin loaded, with 100 and with 300 plugins.
 - **The Java for a stop is not always the one you would pick.** At the 2.346.3 stop the gradle
