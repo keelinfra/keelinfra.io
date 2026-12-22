@@ -6,6 +6,7 @@
 <article class="prose wide">
   <h1>{{ page.title }}</h1>
   {% if page.extra.subtitle %}<p class="meta">{{ page.extra.subtitle }}</p>{% endif %}
-  {{ page.content | replace(from="<!-- matrix-strip -->", to=strip) | safe }}
+  {#- The tables mark each outcome with an emoji; show the same marks as the strip. #}
+  {{ page.content | replace(from="<!-- matrix-strip -->", to=strip) | replace(from="✅ ", to='<i class="mx-c ok st" aria-hidden="true">✓</i>') | replace(from="⚠️ ", to='<i class="mx-c part st" aria-hidden="true">!</i>') | replace(from="❌ ", to='<i class="mx-c no st" aria-hidden="true">×</i>') | safe }}
 </article>
 {% endblock %}
