@@ -1,23 +1,32 @@
 +++
 title = "Which Jenkins LTS lines can go straight to 2.580.3"
-description = "We started Jenkins 328 times: every LTS line from 2.60.3 to 2.568.3, with the 100 and the 300 most installed plugins, upgraded to 2.580.3 by replacing only the core and in steps. From 2.401.3 a core-only upgrade loaded every plugin. From 2.346.3 or older it never did, because 2.580.3 no longer ships the plugins that were split out of core."
+description = "We started Jenkins 328 times: every LTS line from 2.60.3 to 2.568.3, with the 100 and the 300 most installed plugins, upgraded to 2.580.3 by replacing only the core and in steps. From 2.440.3 a core-only upgrade loaded every plugin. From 2.346.3 or older it never did, because 2.580.3 no longer ships the plugins that were split out of core."
 path = "jenkins/upgrade-matrix"
 template = "matrix.html"
 
 [extra]
 matrix_data = "static/jenkins/upgrade-matrix/2.580.3/matrix.json"
 og_image = "/assets/social-preview-jenkins-upgrade.png"
-subtitle = "Rehearsed 2026-11-30 · 38 LTS lines · 100 and 300 plugins · 328 Jenkins starts"
+subtitle = "Rehearsed 2026-11-30, recounted 2026-12-22 · 38 LTS lines · 100 and 300 plugins · 328 Jenkins starts"
 +++
 
-**Short answer.** If your controller is on 2.401.3 or newer, replacing only the war, the
-package or the image with 2.580.3 loaded all of the 300 most installed plugins. On 2.346.3 or
-older it never did: plugins failed to load, and with 300
+**Short answer.** If your controller is on 2.440.3 or newer, replacing only the war, the
+package or the image with 2.580.3 loaded all of the 300 most installed plugins. From 2.361.4 to
+2.426.3 Jenkins started and no plugin failed, but a few lost features until they are updated,
+such as the automatic installer of the NodeJS plugin. On 2.346.3 or
+older it never worked: plugins failed or loaded only partly, and with 300
 plugins 12 of those 21 lines did not start at all. Going in steps, through 2.346.3, 2.462.3 and 2.541.3 and
 changing Java on the way, loaded every plugin from every line. 2.580.3 needs Java 21, on the
 controller and on the agents.
 
 <!-- matrix-strip -->
+
+**Recounted on 2026-12-22.** Our tool missed one way in which a plugin loads partly: Jenkins
+finds the extension but cannot create it, and skips it. We counted again from the logs of the
+same run, this time with those. 35 of the 76 rows now show more plugins loading partly, and 2.401.3,
+2.414.3 and 2.426.3 with 300 plugins no longer count as "all load". No other result changed:
+the same lines start, the same plugins fail, and every stepped path still ends with every
+plugin loaded.
 
 **New in 2.580.3.** It came out on 2026-11-25 with dependency updates only; the
 [changelog](https://www.jenkins.io/changelog-stable/#v2.580.3) lists no security fix for core.
@@ -60,13 +69,19 @@ enough: it needs a newer `bouncycastle-api` too.
 ## What we found
 
 - **Replacing only the core, 300 plugins:** Jenkins did not start from 12 lines and started
-  with failing plugins from 12 more. 13.6% of the reporting controllers are on those lines.
-  With 100 plugins it always started, but 21 lines (10.8% of controllers) had failing plugins.
+  with plugins failing or loading partly from 15 more. 18.3% of the reporting controllers are
+  on those lines. With 100 plugins it always started, but on 21 lines (10.8% of controllers)
+  plugins failed or loaded partly.
 - **Why:** the logs show Jenkins failing to find classes from the plugins that used to come
   with the war, for example `InstanceIdentity` upgrading from 2.346.3 and the `sshd` module's
   `SshCommandFactory` from 2.277.4. Then Jenkins cannot inject the extensions that need them
   and stops. Which extension stops it varies between runs: Bitbucket Server Integration,
   Kubernetes Credentials Provider or Git.
+- **2.361.4 to 2.426.3: tool installers.** 2.580.3 no longer ships the commons-compress library
+  in core. With 300 plugins, the versions these lines had of `nodejs` and `docker-plugin`, and
+  up to 2.414.3 of `dependency-check-jenkins-plugin`, still need it. Jenkins loads them but
+  drops the automatic installers of NodeJS and Dependency-Check and the SSH connector of the
+  Docker plugin. The stepped path, which updates plugins, does not have this problem.
 - **2.89.4 to 2.176.4: an old `trilead-api`.** About 120 of 305 plugins failed after a
   core-only upgrade from 2.89.4 to 2.150.3, and 2.164.3 and 2.176.4 did not start. Every
   dependency cycle in those logs runs through `trilead-api`. Controllers on these lines have
@@ -74,14 +89,23 @@ enough: it needs a newer `bouncycastle-api` too.
   then adds dependencies from it to `jaxb` and `jdk-tool`, which depend back on it, and turns
   off every plugin in the cycle. One of them is `script-security`, and most of the others
   need it. Before 2.577, the war replaced the old `trilead-api`.
-- **The fix is to replace three files before you start the new core.** Copy `trilead-api` 1.0.4
-  or newer into `$JENKINS_HOME/plugins`. With only that change, the 304 plugins of the 2.150.3
-  row and the 108 of the 2.121.3 row with 100 plugins all loaded on 2.580.3. The 2.176.4 row
-  with 300 plugins also needed `instance-identity` and a newer `bouncycastle-api`, as above;
-  with all three, Jenkins started and all 305 plugins loaded. We checked this by starting
-  2.580.3 on a new `JENKINS_HOME` with each row's plugins, not as a full upgrade, and only on
-  these three rows. The old core cannot install `trilead-api` 1.0.4 itself, because it needs
-  2.184 or newer.
+- **Three files get Jenkins to start, but some plugins stay broken.** Before you start the new
+  core, copy these into `$JENKINS_HOME/plugins`: `instance-identity`, a newer
+  `bouncycastle-api`, and on 2.176.4 or older also `trilead-api` 1.0.4 (the old core cannot
+  install it, it needs 2.184). On 2026-12-22 we tried this on 2.580.3 with the 300-plugin list
+  of each of the 21 lines from 2.60.3 to 2.346.3. From 19 of them Jenkins started and no plugin
+  failed; 2.289.3 and 2.303.3 kept the failures they had before the upgrade. But 2 to 10
+  plugins per line loaded only partly. From 2.249.3 or older, that includes the settings of
+  `mailer` and `email-ext`, which need the JavaMail plugins. Until 2026-12-22 this page said
+  that all plugins loaded with these files. That was wrong: we had not counted the plugins that
+  load partly.
+- **More files help only a little.** With `javax-mail-api`, `javax-activation-api` and `sshd`
+  3.236.ved5e1b_cb_50b_2 as well, `mailer` and `email-ext` loaded fully, but 2 to 7 plugins still loaded
+  partly, `ssh-agent` among them from 2.319.3 or older. Do not copy in the newest `sshd`: with
+  it, 5 to 207 plugins failed, because older plugins end up in a new dependency cycle.
+- **If you log in through LDAP, do not try this from 2.222.4 or older.** The `ldap` plugin of
+  those lines needs classes that are gone from core. We set up LDAP login on the 2.176.4 list,
+  and Jenkins did not start even with all six files. Go in steps.
 - **In steps:** with the plugin versions for each stop, plus the split-out plugins each stop
   needs, every line reached 2.580.3 with every plugin loaded, with 100 and with 300 plugins.
 - **The Java for a stop is not always the one you would pick.** At the 2.346.3 stop the gradle
@@ -92,13 +116,13 @@ enough: it needs a newer `bouncycastle-api` too.
 
 | From | Controllers | Before the upgrade | Core only → 2.580.3 | Steps | After the steps |
 |---|---|---|---|---|---|
-| 2.60.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.73.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.89.4 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.107.3 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.121.3 | 0.1% | ✅ all load | ⚠️ 122 fail, 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.138.4 | 0.2% | ✅ all load | ⚠️ 126 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.150.3 | 0.2% | ✅ all load | ⚠️ 127 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.60.3 | <0.1% | ✅ all load | ⚠️ 11 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.73.3 | <0.1% | ✅ all load | ⚠️ 12 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.89.4 | <0.1% | ✅ all load | ⚠️ 121 fail, 14 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.107.3 | <0.1% | ✅ all load | ⚠️ 121 fail, 14 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.121.3 | 0.1% | ⚠️ 1 load partly | ⚠️ 122 fail, 13 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.138.4 | 0.2% | ✅ all load | ⚠️ 126 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.150.3 | 0.2% | ✅ all load | ⚠️ 127 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.164.3 | 0.3% | ✅ all load | ❌ does not start (1 fail, 10 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.176.4 | 0.4% | ✅ all load | ❌ does not start (1 fail, 9 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.190.3 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
@@ -108,17 +132,17 @@ enough: it needs a newer `bouncycastle-api` too.
 | 2.249.3 | 0.5% | ✅ all load | ❌ does not start (7 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.263.4 | 0.7% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.277.4 | 0.5% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.289.3 | 0.7% | ⚠️ 97 fail | ⚠️ 97 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.303.3 | 0.7% | ⚠️ 98 fail | ⚠️ 98 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.289.3 | 0.7% | ⚠️ 97 fail | ⚠️ 97 fail, 3 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.303.3 | 0.7% | ⚠️ 98 fail | ⚠️ 98 fail, 3 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.319.3 | 0.9% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.332.4 | 1.4% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.346.3 | 2.2% | ✅ all load | ❌ does not start (2 load partly) | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.361.4 | 0.7% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.375.4 | 0.8% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.387.3 | 1.3% | ⚠️ 1 load partly | ⚠️ 1 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.401.3 | 1.0% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.414.3 | 1.2% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
-| 2.426.3 | 2.6% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.346.3 | 2.2% | ⚠️ 1 load partly | ❌ does not start (2 load partly) | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.361.4 | 0.7% | ⚠️ 1 load partly | ⚠️ 5 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.375.4 | 0.8% | ⚠️ 1 load partly | ⚠️ 5 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.387.3 | 1.3% | ⚠️ 1 load partly | ⚠️ 5 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.401.3 | 1.0% | ✅ all load | ⚠️ 3 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.414.3 | 1.2% | ✅ all load | ⚠️ 3 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
+| 2.426.3 | 2.6% | ✅ all load | ⚠️ 2 load partly | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.440.3 | 2.1% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.452.4 | 2.2% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
 | 2.462.3 | 3.7% | ✅ all load | ✅ all load | 2.541.3 (Java 17) → 2.580.3 (Java 21) | ✅ all load |
@@ -138,25 +162,25 @@ steps. The lines before it:
 
 | From | Controllers | Before the upgrade | Core only → 2.580.3 | After the steps |
 |---|---|---|---|---|
-| 2.60.3 | <0.1% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
-| 2.73.3 | <0.1% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
-| 2.89.4 | <0.1% | ✅ all load | ⚠️ 42 fail, 4 load partly | ✅ all load |
-| 2.107.3 | <0.1% | ✅ all load | ⚠️ 42 fail, 4 load partly | ✅ all load |
-| 2.121.3 | 0.1% | ✅ all load | ⚠️ 44 fail, 4 load partly | ✅ all load |
-| 2.138.4 | 0.2% | ✅ all load | ⚠️ 44 fail, 3 load partly | ✅ all load |
-| 2.150.3 | 0.2% | ✅ all load | ⚠️ 45 fail, 3 load partly | ✅ all load |
-| 2.164.3 | 0.3% | ✅ all load | ⚠️ 2 fail, 6 load partly | ✅ all load |
-| 2.176.4 | 0.4% | ✅ all load | ⚠️ 2 fail, 6 load partly | ✅ all load |
-| 2.190.3 | 0.4% | ✅ all load | ⚠️ 5 load partly | ✅ all load |
-| 2.204.6 | 0.4% | ✅ all load | ⚠️ 5 load partly | ✅ all load |
-| 2.222.4 | 0.5% | ✅ all load | ⚠️ 5 load partly | ✅ all load |
-| 2.235.5 | 0.5% | ✅ all load | ⚠️ 4 load partly | ✅ all load |
-| 2.249.3 | 0.5% | ✅ all load | ⚠️ 4 load partly | ✅ all load |
-| 2.263.4 | 0.7% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
-| 2.277.4 | 0.5% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
-| 2.289.3 | 0.7% | ⚠️ 30 fail | ⚠️ 30 fail | ✅ all load |
-| 2.303.3 | 0.7% | ⚠️ 31 fail | ⚠️ 31 fail | ✅ all load |
-| 2.319.3 | 0.9% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
+| 2.60.3 | <0.1% | ✅ all load | ⚠️ 7 load partly | ✅ all load |
+| 2.73.3 | <0.1% | ✅ all load | ⚠️ 8 load partly | ✅ all load |
+| 2.89.4 | <0.1% | ✅ all load | ⚠️ 42 fail, 6 load partly | ✅ all load |
+| 2.107.3 | <0.1% | ✅ all load | ⚠️ 42 fail, 6 load partly | ✅ all load |
+| 2.121.3 | 0.1% | ✅ all load | ⚠️ 44 fail, 6 load partly | ✅ all load |
+| 2.138.4 | 0.2% | ✅ all load | ⚠️ 44 fail, 5 load partly | ✅ all load |
+| 2.150.3 | 0.2% | ✅ all load | ⚠️ 45 fail, 5 load partly | ✅ all load |
+| 2.164.3 | 0.3% | ✅ all load | ⚠️ 2 fail, 9 load partly | ✅ all load |
+| 2.176.4 | 0.4% | ✅ all load | ⚠️ 2 fail, 9 load partly | ✅ all load |
+| 2.190.3 | 0.4% | ✅ all load | ⚠️ 7 load partly | ✅ all load |
+| 2.204.6 | 0.4% | ✅ all load | ⚠️ 7 load partly | ✅ all load |
+| 2.222.4 | 0.5% | ✅ all load | ⚠️ 7 load partly | ✅ all load |
+| 2.235.5 | 0.5% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
+| 2.249.3 | 0.5% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
+| 2.263.4 | 0.7% | ✅ all load | ⚠️ 3 load partly | ✅ all load |
+| 2.277.4 | 0.5% | ✅ all load | ⚠️ 3 load partly | ✅ all load |
+| 2.289.3 | 0.7% | ⚠️ 30 fail | ⚠️ 30 fail, 1 load partly | ✅ all load |
+| 2.303.3 | 0.7% | ⚠️ 31 fail | ⚠️ 31 fail, 1 load partly | ✅ all load |
+| 2.319.3 | 0.9% | ✅ all load | ⚠️ 3 load partly | ✅ all load |
 | 2.332.4 | 1.4% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
 | 2.346.3 | 2.2% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
 
@@ -169,7 +193,10 @@ steps. The lines before it:
 - 2.289.3 and 2.303.3 already fail before the upgrade, with about 100 plugins down on a
   dependency cycle around the credentials plugin. We have not seen that on a real controller,
   and it may come from picking the newest release of every plugin.
-- 2.361.4 to 2.387.3 have `blueocean-rest-impl` loading partly before the upgrade too.
+- Some plugins load partly before the upgrade too: `blueocean-rest-impl` from 2.361.4 to
+  2.387.3, `prometheus` on 2.346.3 and `copyartifact` on 2.121.3.
+- The tests with extra files used the plugin lists only, on Java 21 without a container. Run
+  the same way without extra files, all 21 lines gave the same counts as the table.
 - Usage shares are from March 2026, so 2.555.3 and 2.568.3 show none.
 
 ## Use the data
@@ -178,7 +205,8 @@ The rows behind both tables are published as JSON:
 [matrix.json](/jenkins/upgrade-matrix/2.580.3/matrix.json),
 one row per starting line and plugin count (76 rows). Every table since 2.580.1, with the plan and
 summary for each row, is also on the
-[matrix branch](https://github.com/keelinfra/jenkins-upgrade/tree/matrix). Each row has the starting `core`, the
+[matrix branch](https://github.com/keelinfra/jenkins-upgrade/tree/matrix), with the counts from
+before 2026-12-22. Each row has the starting `core`, the
 result of replacing only the core (`asIs`), and the `stops` of the tested path in order, each
 with its `core` and the `java` it ran on.
 

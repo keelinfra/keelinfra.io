@@ -10,7 +10,8 @@ subtitle = "Rehearsed 2026-10-21 · 38 LTS lines · 100 and 300 plugins · 328 J
 +++
 
 *This is the table for 2.580.1, kept for reference. The table for the current LTS is at
-[/jenkins/upgrade-matrix/](/jenkins/upgrade-matrix/).*
+[/jenkins/upgrade-matrix/](/jenkins/upgrade-matrix/). This one counts too few plugins that load partly:
+the current table was recounted on 2026-12-22, this one was not.*
 
 **Short answer.** If your controller is on 2.401.3 or newer, replacing only the war, the
 package or the image with 2.580.1 loaded all of the 300 most installed plugins. On 2.346.3 or

@@ -27,7 +27,7 @@
         "started": true,
         "plugins": 305,
         "failed": 0,
-        "broken": 9,
+        "broken": 11,
         "brokenNames": [
           "copyartifact",
           "email-ext",
@@ -35,6 +35,8 @@
           "github",
           "ldap",
           "mailer",
+          "nested-view",
+          "ssh-agent",
           "ssh-slaves",
           "swarm",
           "translation"
@@ -52,7 +54,10 @@
           "started": true,
           "plugins": 355,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -108,7 +113,7 @@
         "started": true,
         "plugins": 305,
         "failed": 0,
-        "broken": 9,
+        "broken": 12,
         "brokenNames": [
           "copyartifact",
           "email-ext",
@@ -116,7 +121,10 @@
           "github",
           "ldap",
           "mailer",
+          "nested-view",
+          "ssh-agent",
           "ssh-slaves",
+          "subversion",
           "swarm",
           "translation"
         ],
@@ -133,7 +141,10 @@
           "started": true,
           "plugins": 353,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -189,16 +200,20 @@
         "started": true,
         "plugins": 305,
         "failed": 121,
-        "broken": 10,
+        "broken": 14,
         "brokenNames": [
           "configurationslicing",
           "description-setter",
+          "docker-plugin",
           "flexible-publish",
           "git-server",
           "ldap",
           "mailer",
+          "nested-view",
           "postbuildscript",
+          "ssh-agent",
           "ssh-slaves",
+          "subversion",
           "swarm",
           "translation"
         ],
@@ -334,7 +349,10 @@
           "started": true,
           "plugins": 350,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -390,16 +408,20 @@
         "started": true,
         "plugins": 305,
         "failed": 121,
-        "broken": 10,
+        "broken": 14,
         "brokenNames": [
           "configurationslicing",
           "description-setter",
+          "docker-plugin",
           "flexible-publish",
           "git-server",
           "ldap",
           "mailer",
+          "nested-view",
           "postbuildscript",
+          "ssh-agent",
           "ssh-slaves",
+          "subversion",
           "swarm",
           "translation"
         ],
@@ -535,7 +557,10 @@
           "started": true,
           "plugins": 350,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -580,7 +605,10 @@
         "started": true,
         "plugins": 304,
         "failed": 0,
-        "broken": 0,
+        "broken": 1,
+        "brokenNames": [
+          "copyartifact"
+        ],
         "skipped": 0,
         "roots": []
       },
@@ -591,16 +619,20 @@
         "started": true,
         "plugins": 304,
         "failed": 122,
-        "broken": 9,
+        "broken": 13,
         "brokenNames": [
           "configurationslicing",
           "description-setter",
+          "docker-plugin",
           "flexible-publish",
           "git-server",
           "ldap",
           "mailer",
+          "nested-view",
           "postbuildscript",
+          "ssh-agent",
           "ssh-slaves",
+          "subversion",
           "translation"
         ],
         "skipped": 0,
@@ -754,7 +786,10 @@
           "started": true,
           "plugins": 348,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -810,14 +845,17 @@
         "started": true,
         "plugins": 304,
         "failed": 126,
-        "broken": 7,
+        "broken": 10,
         "brokenNames": [
           "configurationslicing",
           "description-setter",
           "flexible-publish",
           "ldap",
           "mailer",
+          "nested-view",
+          "ssh-agent",
           "ssh-slaves",
+          "subversion",
           "translation"
         ],
         "skipped": 0,
@@ -972,7 +1010,10 @@
           "started": true,
           "plugins": 341,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -1028,14 +1069,17 @@
         "started": true,
         "plugins": 304,
         "failed": 127,
-        "broken": 7,
+        "broken": 10,
         "brokenNames": [
           "configurationslicing",
           "description-setter",
           "flexible-publish",
           "ldap",
           "mailer",
+          "nested-view",
+          "ssh-agent",
           "ssh-slaves",
+          "subversion",
           "translation"
         ],
         "skipped": 0,
@@ -1190,7 +1234,10 @@
           "started": true,
           "plugins": 341,
           "failed": 0,
-          "broken": 0,
+          "broken": 1,
+          "brokenNames": [
+            "prometheus"
+          ],
           "skipped": 0,
           "roots": []
         },
@@ -2556,9 +2603,11 @@
         "started": true,
         "plugins": 302,
         "failed": 97,
-        "broken": 1,
+        "broken": 3,
         "brokenNames": [
-          "copyartifact"
+          "copyartifact",
+          "jdk-tool",
+          "nested-view"
         ],
         "skipped": 0,
         "roots": [
@@ -3401,9 +3450,11 @@
         "started": true,
         "plugins": 302,
         "failed": 98,
-        "broken": 1,
+        "broken": 3,
         "brokenNames": [
-          "copyartifact"
+          "copyartifact",
+          "jdk-tool",
+          "nested-view"
         ],
         "skipped": 0,
         "roots": [
@@ -3796,7 +3847,10 @@
         "started": true,
         "plugins": 302,
         "failed": 0,
-        "broken": 0,
+        "broken": 1,
+        "brokenNames": [
+          "prometheus"
+        ],
         "skipped": 0,
         "roots": []
       },
@@ -3872,9 +3926,13 @@
         "started": true,
         "plugins": 300,
         "failed": 0,
-        "broken": 1,
+        "broken": 5,
         "brokenNames": [
-          "blueocean-rest-impl"
+          "blueocean-rest-impl",
+          "dependency-check-jenkins-plugin",
+          "docker-plugin",
+          "nested-view",
+          "nodejs"
         ],
         "skipped": 0,
         "roots": []
@@ -3935,9 +3993,13 @@
         "started": true,
         "plugins": 300,
         "failed": 0,
-        "broken": 1,
+        "broken": 5,
         "brokenNames": [
-          "blueocean-rest-impl"
+          "blueocean-rest-impl",
+          "dependency-check-jenkins-plugin",
+          "docker-plugin",
+          "nested-view",
+          "nodejs"
         ],
         "skipped": 0,
         "roots": []
@@ -3998,9 +4060,13 @@
         "started": true,
         "plugins": 300,
         "failed": 0,
-        "broken": 1,
+        "broken": 5,
         "brokenNames": [
-          "blueocean-rest-impl"
+          "blueocean-rest-impl",
+          "dependency-check-jenkins-plugin",
+          "docker-plugin",
+          "nested-view",
+          "nodejs"
         ],
         "skipped": 0,
         "roots": []
@@ -4058,7 +4124,12 @@
         "started": true,
         "plugins": 300,
         "failed": 0,
-        "broken": 0,
+        "broken": 3,
+        "brokenNames": [
+          "dependency-check-jenkins-plugin",
+          "docker-plugin",
+          "nodejs"
+        ],
         "skipped": 0,
         "roots": []
       },
@@ -4115,7 +4186,12 @@
         "started": true,
         "plugins": 300,
         "failed": 0,
-        "broken": 0,
+        "broken": 3,
+        "brokenNames": [
+          "dependency-check-jenkins-plugin",
+          "docker-plugin",
+          "nodejs"
+        ],
         "skipped": 0,
         "roots": []
       },
@@ -4172,7 +4248,11 @@
         "started": true,
         "plugins": 300,
         "failed": 0,
-        "broken": 0,
+        "broken": 2,
+        "brokenNames": [
+          "docker-plugin",
+          "nodejs"
+        ],
         "skipped": 0,
         "roots": []
       },
@@ -4760,13 +4840,14 @@
         "started": true,
         "plugins": 108,
         "failed": 0,
-        "broken": 6,
+        "broken": 7,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
           "ldap",
           "mailer",
+          "ssh-agent",
           "ssh-slaves"
         ],
         "skipped": 0,
@@ -4838,14 +4919,16 @@
         "started": true,
         "plugins": 108,
         "failed": 0,
-        "broken": 6,
+        "broken": 8,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": []
@@ -4916,12 +4999,14 @@
         "started": true,
         "plugins": 108,
         "failed": 42,
-        "broken": 4,
+        "broken": 6,
         "brokenNames": [
           "git-server",
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5037,12 +5122,14 @@
         "started": true,
         "plugins": 108,
         "failed": 42,
-        "broken": 4,
+        "broken": 6,
         "brokenNames": [
           "git-server",
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5158,12 +5245,14 @@
         "started": true,
         "plugins": 108,
         "failed": 44,
-        "broken": 4,
+        "broken": 6,
         "brokenNames": [
           "git-server",
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5292,11 +5381,13 @@
         "started": true,
         "plugins": 110,
         "failed": 44,
-        "broken": 3,
+        "broken": 5,
         "brokenNames": [
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5432,11 +5523,13 @@
         "started": true,
         "plugins": 110,
         "failed": 45,
-        "broken": 3,
+        "broken": 5,
         "brokenNames": [
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5572,14 +5665,17 @@
         "started": true,
         "plugins": 110,
         "failed": 2,
-        "broken": 6,
+        "broken": 9,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
+          "jdk-tool",
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5662,14 +5758,17 @@
         "started": true,
         "plugins": 107,
         "failed": 2,
-        "broken": 6,
+        "broken": 9,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
+          "jdk-tool",
           "ldap",
           "mailer",
-          "ssh-slaves"
+          "ssh-agent",
+          "ssh-slaves",
+          "subversion"
         ],
         "skipped": 0,
         "roots": [
@@ -5752,13 +5851,15 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 5,
+        "broken": 7,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
+          "jdk-tool",
           "ldap",
-          "mailer"
+          "mailer",
+          "ssh-agent"
         ],
         "skipped": 0,
         "roots": []
@@ -5828,13 +5929,15 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 5,
+        "broken": 7,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
+          "jdk-tool",
           "ldap",
-          "mailer"
+          "mailer",
+          "ssh-agent"
         ],
         "skipped": 0,
         "roots": []
@@ -5904,13 +6007,15 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 5,
+        "broken": 7,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
+          "jdk-tool",
           "ldap",
-          "mailer"
+          "mailer",
+          "ssh-agent"
         ],
         "skipped": 0,
         "roots": []
@@ -5980,12 +6085,14 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 4,
+        "broken": 6,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
-          "mailer"
+          "jdk-tool",
+          "mailer",
+          "ssh-agent"
         ],
         "skipped": 0,
         "roots": []
@@ -6055,12 +6162,14 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 4,
+        "broken": 6,
         "brokenNames": [
           "email-ext",
           "git-server",
           "github",
-          "mailer"
+          "jdk-tool",
+          "mailer",
+          "ssh-agent"
         ],
         "skipped": 0,
         "roots": []
@@ -6130,10 +6239,11 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 2,
+        "broken": 3,
         "brokenNames": [
           "git-server",
-          "github"
+          "github",
+          "jdk-tool"
         ],
         "skipped": 0,
         "roots": []
@@ -6203,10 +6313,11 @@
         "started": true,
         "plugins": 107,
         "failed": 0,
-        "broken": 2,
+        "broken": 3,
         "brokenNames": [
           "git-server",
-          "github"
+          "github",
+          "jdk-tool"
         ],
         "skipped": 0,
         "roots": []
@@ -6457,7 +6568,10 @@
         "started": true,
         "plugins": 106,
         "failed": 30,
-        "broken": 0,
+        "broken": 1,
+        "brokenNames": [
+          "jdk-tool"
+        ],
         "skipped": 0,
         "roots": [
           {
@@ -6785,7 +6899,10 @@
         "started": true,
         "plugins": 104,
         "failed": 31,
-        "broken": 0,
+        "broken": 1,
+        "brokenNames": [
+          "jdk-tool"
+        ],
         "skipped": 0,
         "roots": [
           {
@@ -6926,9 +7043,10 @@
         "started": true,
         "plugins": 104,
         "failed": 0,
-        "broken": 2,
+        "broken": 3,
         "brokenNames": [
           "github",
+          "jdk-tool",
           "sshd"
         ],
         "skipped": 0,
