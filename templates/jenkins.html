@@ -68,7 +68,10 @@
     <div class="kicker">How it works</div>
     <h2 style="max-width:26ch">The controller upgrades. The build host doesn't have to.</h2>
     <figure class="how-anim">
+      {#- Drawn by scripts/agent8_how_it_works.py; phones get the tall layout. #}
       <picture>
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/assets/agent8-how-it-works-tall-dark.svg">
+        <source media="(max-width: 640px)" srcset="/assets/agent8-how-it-works-tall-light.svg">
         <source media="(prefers-color-scheme: dark)" srcset="/assets/agent8-how-it-works-dark.svg">
         <img src="/assets/agent8-how-it-works-light.svg" width="960" height="400"
              alt="Without Agent8, Jenkins' agent.jar needs Java 21 and a Java 8 build host cannot connect. install.sh asks the controller which agent it ships, downloads the matching Agent8 jar, checks its sha256 and swaps it in. The host runs the same java -jar agent.jar on Java 8, connects and runs builds.">
@@ -92,7 +95,7 @@
     <h2>Where it runs today</h2>
     <p class="lead">Linux is tested in CI on every change. Agent8 has also been tested on AIX
     (IBM Java 8), Solaris (Oracle Java 8) and HP-UX (Itanium, HP Java 8); those platforms are not in CI.
-    Ran it on something else? <a class="textlink" href="https://github.com/keelinfra/agent8/issues">Tell us
+    Ran it on something else? <a class="link" href="https://github.com/keelinfra/agent8/issues">Tell us
     in an issue</a>, whether it worked or not.</p>
     <div class="table-scroll">
     <table class="status-table">
@@ -109,7 +112,7 @@
     </div>
     <p class="note">OpenJ9 and IBM Java (J9) are outside Jenkins' own support. Agent8 tests OpenJ9 8
     in CI and fixes the J9 problems it finds, best effort; report them on
-    <a class="textlink" href="https://github.com/keelinfra/agent8/issues">Agent8's issues</a>.</p>
+    <a class="link" href="https://github.com/keelinfra/agent8/issues">Agent8's issues</a>.</p>
   </div>
 </section>
 
@@ -146,8 +149,8 @@
       <a class="textlink" href="https://github.com/keelinfra/agent8/releases">All releases →</a>
     </div>
     <p class="note">Full options, the Ansible playbook and troubleshooting are in the
-    <a class="textlink" href="https://github.com/keelinfra/agent8#install">README</a>. Background:
-    <a class="textlink" href="/blog/jenkins-java-21-aix-rhel6-build-hosts/">Jenkins requires Java 21.
+    <a class="link" href="https://github.com/keelinfra/agent8#install">README</a>. Background:
+    <a class="link" href="/blog/jenkins-java-21-aix-rhel6-build-hosts/">Jenkins requires Java 21.
     What happens to your AIX 7.1 and RHEL 6 build hosts?</a></p>
   </div>
 </section>
@@ -159,7 +162,7 @@
 <pre class="term" style="white-space:pre-wrap">java.lang.UnsupportedClassVersionError: hudson/remoting/Launcher has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 52.0</pre>
     <p class="sub">Class file version 65.0 is Java 21 (61.0 is Java 17, 55.0 is Java 11); 52.0 is Java 8.
     If the host can install a newer Java, do that. If it can't, as on AIX, Solaris or HP-UX, or
-    where the JDK must stay as it is, <a class="textlink" href="#install">install Agent8</a> on it.
+    where the JDK must stay as it is, <a class="link" href="#install">install Agent8</a> on it.
     On an SSH node that still shows this error, set the node's <em>Java Path</em> to the
     <code>java</code> file Agent8 installed.</p>
   </div>
@@ -236,7 +239,7 @@
         <h2>Running Agent8 somewhere we haven't tested?</h2>
         <p>Agent8 is free and MIT-licensed, and every platform report makes it better for the next
         person. Bugs, questions and test results go to GitHub issues; fixes go to pull requests.
-        If you can't post your host details publicly, <a class="textlink" href="/jenkins-assessment/">ask
+        If you can't post your host details publicly, <a class="link" href="/jenkins-assessment/">ask
         by email</a>.</p>
       </div>
       <a class="btn btn-amber" href="https://github.com/keelinfra/agent8/issues">Open an issue</a>

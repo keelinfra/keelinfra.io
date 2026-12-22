@@ -31,15 +31,17 @@
       <div class="bar"><i></i><i></i><i></i><span>scan · jenkins.war 2.541.3-k5</span></div>
 <pre class="term"><span class="c"># core advisories the build already fixes</span>
 <span class="p">$</span> trivy rootfs jenkins.war
-  jenkins-core 2.541.3-k5    10
-  commons-lang 2.6            1
-  spring-web 6.2.19           1    <span class="c">12 findings</span>
+  jenkins-core 2.541.3-k5   10
+  commons-lang 2.6           1
+  spring-web 6.2.19          1
+  <span class="c"># 12 findings</span>
 
 <span class="c"># with the release's OpenVEX file</span>
 <span class="p">$</span> trivy rootfs jenkins.war \
     --vex jenkins.war.openvex.json
-  commons-lang 2.6            1
-  spring-web 6.2.19           1    <span class="c">2, both in COVERAGE.md</span></pre>
+  commons-lang 2.6           1
+  spring-web 6.2.19          1
+  <span class="c"># 2, both in COVERAGE.md</span></pre>
     </div>
   </div>
 </header>
@@ -112,7 +114,7 @@
     </table>
     </div>
     <p class="note">The 2 left in both scanners are a Spring Framework and a commons-lang advisory
-    that core does not reach; <a class="textlink" href="{{ branch }}/COVERAGE.md#other-dependencies">COVERAGE.md</a>
+    that core does not reach; <a class="link" href="{{ branch }}/COVERAGE.md#other-dependencies">COVERAGE.md</a>
     explains each. Grype's other 38 are in plugins bundled inside the WAR, which you update from
     the update center like any plugin. Scanners do not report the 2026-08-05, 2026-09-02 and
     2026-10-28 core advisories at all yet, on stock 2.541.3 either: the advisory databases they

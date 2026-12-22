@@ -19,6 +19,11 @@ Deploys automatically on push to `main` via GitHub Actions → GitHub Pages.
   and add a row to `data/updates.toml`.
 - **A new upgrade matrix:** point `matrix_data` in `content/jenkins-upgrade-matrix.md` at the new
   JSON. The home page reads the upstream LTS and the line count from it.
+- **A new upgrade-matrix table:** mark failing plugins as `**N fail**` in the core-only column, as
+  the current tables do; the templates swap the emoji for the strip's marks and colour those counts.
+- **A label in the Agent8 animation on `/jenkins/`:** edit and rerun
+  `scripts/agent8_how_it_works.py` (`pip install fonttools brotli uharfbuzz`). It draws the text as
+  outlines, because an SVG loaded with `<img>` can't use the site's fonts.
 - **Anything else worth a line** (a release, a blog post): add it to the top of `data/updates.toml`,
   the "Recent updates" list on the home page.
 

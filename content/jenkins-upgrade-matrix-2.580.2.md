@@ -77,13 +77,13 @@ enough: it needs a newer `bouncycastle-api` too.
 |---|---|---|---|---|---|
 | 2.60.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.73.3 | <0.1% | ✅ all load | ⚠️ 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.89.4 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.107.3 | <0.1% | ✅ all load | ⚠️ 121 fail, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.121.3 | 0.1% | ✅ all load | ⚠️ 122 fail, 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.138.4 | 0.2% | ✅ all load | ⚠️ 126 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.150.3 | 0.2% | ✅ all load | ⚠️ 127 fail, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.164.3 | 0.3% | ✅ all load | ❌ does not start (1 fail, 10 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.176.4 | 0.4% | ✅ all load | ❌ does not start (1 fail, 9 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.89.4 | <0.1% | ✅ all load | ⚠️ **121 fail**, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.107.3 | <0.1% | ✅ all load | ⚠️ **121 fail**, 10 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.121.3 | 0.1% | ✅ all load | ⚠️ **122 fail**, 9 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.138.4 | 0.2% | ✅ all load | ⚠️ **126 fail**, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.150.3 | 0.2% | ✅ all load | ⚠️ **127 fail**, 7 load partly | 2.346.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.164.3 | 0.3% | ✅ all load | ❌ does not start (**1 fail**, 10 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.176.4 | 0.4% | ✅ all load | ❌ does not start (**1 fail**, 9 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.190.3 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.204.6 | 0.4% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.222.4 | 0.5% | ✅ all load | ❌ does not start (8 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
@@ -91,8 +91,8 @@ enough: it needs a newer `bouncycastle-api` too.
 | 2.249.3 | 0.5% | ✅ all load | ❌ does not start (7 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.263.4 | 0.7% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.277.4 | 0.5% | ✅ all load | ❌ does not start (4 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.289.3 | 0.7% | ⚠️ 97 fail | ⚠️ 97 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
-| 2.303.3 | 0.7% | ⚠️ 98 fail | ⚠️ 98 fail, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.289.3 | 0.7% | ⚠️ **97 fail** | ⚠️ **97 fail**, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
+| 2.303.3 | 0.7% | ⚠️ **98 fail** | ⚠️ **98 fail**, 1 load partly | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.319.3 | 0.9% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.332.4 | 1.4% | ✅ all load | ❌ does not start (2 load partly) | 2.462.3 (Java 11) → 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
 | 2.346.3 | 2.2% | ✅ all load | ❌ does not start (2 load partly) | 2.541.3 (Java 17) → 2.580.2 (Java 21) | ✅ all load |
@@ -123,13 +123,13 @@ steps. The lines before it:
 |---|---|---|---|---|
 | 2.60.3 | <0.1% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
 | 2.73.3 | <0.1% | ✅ all load | ⚠️ 6 load partly | ✅ all load |
-| 2.89.4 | <0.1% | ✅ all load | ⚠️ 42 fail, 4 load partly | ✅ all load |
-| 2.107.3 | <0.1% | ✅ all load | ⚠️ 42 fail, 4 load partly | ✅ all load |
-| 2.121.3 | 0.1% | ✅ all load | ⚠️ 44 fail, 4 load partly | ✅ all load |
-| 2.138.4 | 0.2% | ✅ all load | ⚠️ 44 fail, 3 load partly | ✅ all load |
-| 2.150.3 | 0.2% | ✅ all load | ⚠️ 45 fail, 3 load partly | ✅ all load |
-| 2.164.3 | 0.3% | ✅ all load | ⚠️ 2 fail, 6 load partly | ✅ all load |
-| 2.176.4 | 0.4% | ✅ all load | ⚠️ 2 fail, 6 load partly | ✅ all load |
+| 2.89.4 | <0.1% | ✅ all load | ⚠️ **42 fail**, 4 load partly | ✅ all load |
+| 2.107.3 | <0.1% | ✅ all load | ⚠️ **42 fail**, 4 load partly | ✅ all load |
+| 2.121.3 | 0.1% | ✅ all load | ⚠️ **44 fail**, 4 load partly | ✅ all load |
+| 2.138.4 | 0.2% | ✅ all load | ⚠️ **44 fail**, 3 load partly | ✅ all load |
+| 2.150.3 | 0.2% | ✅ all load | ⚠️ **45 fail**, 3 load partly | ✅ all load |
+| 2.164.3 | 0.3% | ✅ all load | ⚠️ **2 fail**, 6 load partly | ✅ all load |
+| 2.176.4 | 0.4% | ✅ all load | ⚠️ **2 fail**, 6 load partly | ✅ all load |
 | 2.190.3 | 0.4% | ✅ all load | ⚠️ 5 load partly | ✅ all load |
 | 2.204.6 | 0.4% | ✅ all load | ⚠️ 5 load partly | ✅ all load |
 | 2.222.4 | 0.5% | ✅ all load | ⚠️ 5 load partly | ✅ all load |
@@ -137,8 +137,8 @@ steps. The lines before it:
 | 2.249.3 | 0.5% | ✅ all load | ⚠️ 4 load partly | ✅ all load |
 | 2.263.4 | 0.7% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
 | 2.277.4 | 0.5% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
-| 2.289.3 | 0.7% | ⚠️ 30 fail | ⚠️ 30 fail | ✅ all load |
-| 2.303.3 | 0.7% | ⚠️ 31 fail | ⚠️ 31 fail | ✅ all load |
+| 2.289.3 | 0.7% | ⚠️ **30 fail** | ⚠️ **30 fail** | ✅ all load |
+| 2.303.3 | 0.7% | ⚠️ **31 fail** | ⚠️ **31 fail** | ✅ all load |
 | 2.319.3 | 0.9% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
 | 2.332.4 | 1.4% | ✅ all load | ⚠️ 2 load partly | ✅ all load |
 | 2.346.3 | 2.2% | ✅ all load | ⚠️ 2 load partly | ✅ all load |

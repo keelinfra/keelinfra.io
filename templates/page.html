@@ -3,6 +3,7 @@
 <article class="prose">
   <h1>{{ page.title }}</h1>
   {% if page.extra.subtitle %}<p class="meta">{{ page.extra.subtitle }}</p>{% endif %}
-  {{ page.content | safe }}
+  {#- Older upgrade-matrix tables mark outcomes with emoji; show the strip's marks. #}
+  {{ page.content | replace(from="✅ ", to='<i class="mx-c ok st" aria-hidden="true">✓</i>') | replace(from="⚠️ ", to='<i class="mx-c part st" aria-hidden="true">!</i>') | replace(from="❌ ", to='<i class="mx-c no st" aria-hidden="true">×</i>') | safe }}
 </article>
 {% endblock %}
