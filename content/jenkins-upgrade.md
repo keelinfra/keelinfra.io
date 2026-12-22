@@ -25,14 +25,13 @@ works. Source, install and every option:
 ## Why rehearse
 
 We upgraded a controller with the 300 most installed plugins from the last release of every
-LTS line since 2.60.3 to 2.580.1 ([upgrade matrix](/jenkins/upgrade-matrix/2.580.1/), 2026-10-21;
-the run to 2.580.2 on 2026-10-31 came out the same):
+LTS line since 2.60.3 to 2.580.3 ([upgrade matrix](/jenkins/upgrade-matrix/), 2026-11-30):
 
 - **Replacing only the war, package or image:** Jenkins did not start from 12 of the 38 lines,
-  and started with plugins failing from 12 more. 13.6% of the controllers that report usage
-  are on those lines. From 2.356 or older this fails with network access too, because 2.580.1
-  no longer ships the plugins that were split out of core.
-- **Following the path `plan` gives:** every stop loaded every plugin, from all 38 lines.
+  and started with plugins failing or loading partly from 15 more. 18.3% of the controllers
+  that report usage are on those lines. From 2.356 or older this fails with network access too,
+  because 2.580.3 no longer ships the plugins that were split out of core.
+- **Following the path `plan` gives:** every plugin was loaded at the end, from all 38 lines.
 
 ## What it does
 

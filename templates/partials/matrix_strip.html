@@ -23,7 +23,7 @@
 {%- else -%}
 {%- set_global step_cells = step_cells ~ '<span class="mx-c part" title="' ~ r.from ~ ' · in steps: some plugins fail">!</span>' -%}
 {%- endif -%}
-{%- if n == 1 or r.from == "2.164.3" or r.from == "2.401.3" -%}
+{%- if n == 1 or r.from == "2.164.3" or r.from == "2.440.3" -%}
 {%- set_global ticks = ticks ~ '<span class="mx-t" style="grid-column:' ~ n ~ '">' ~ r.from ~ '</span>' -%}
 {%- endif -%}
 {%- endif -%}{%- endfor -%}
@@ -40,5 +40,5 @@
 </div></div>
 <p class="mx-legend"><span><i class="mx-c ok">✓</i>every plugin loads</span><span><i class="mx-c part">!</i>starts, some plugins fail or load partly</span><span><i class="mx-c no">×</i>does not start</span></p>
 <div class="mx-share" aria-hidden="true"><span class="no" style="width:{{ p_no }}%"></span><span class="part" style="width:{{ p_part }}%"></span><span class="ok" style="width:{{ p_ok }}%"></span><span class="other" style="width:{{ p_other }}%"></span></div>
-<p class="mx-share-k" id="mx-sum">Share of the {{ m.controllers | num_format }} controllers that report usage, after a core-only upgrade: <i class="sw no"></i><b>{{ p_no | round(precision=1) }}%</b> on the {{ n_no }} lines that do not start, <i class="sw part"></i><b>{{ p_part | round(precision=1) }}%</b> on the {{ n_part }} that start with plugins failing, <i class="sw ok"></i><b>{{ p_ok | round(precision=1) }}%</b> on lines where every plugin loads, and <i class="sw other"></i>{{ p_other | round(precision=1) }}% on versions outside the tested lines. In steps, every line loads every plugin.</p>
+<p class="mx-share-k" id="mx-sum">Share of the {{ m.controllers | num_format }} controllers that report usage, after a core-only upgrade: <i class="sw no"></i><b>{{ p_no | round(precision=1) }}%</b> on the {{ n_no }} lines that do not start, <i class="sw part"></i><b>{{ p_part | round(precision=1) }}%</b> on the {{ n_part }} that start with plugins failing or loading partly, <i class="sw ok"></i><b>{{ p_ok | round(precision=1) }}%</b> on lines where every plugin loads, and <i class="sw other"></i>{{ p_other | round(precision=1) }}% on versions outside the tested lines. In steps, every line loads every plugin.</p>
 </figure>
