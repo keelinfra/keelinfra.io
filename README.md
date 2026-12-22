@@ -13,6 +13,15 @@ wild still land somewhere; `tests/inbound-urls.txt` keeps them checked.
 
 Deploys automatically on push to `main` via GitHub Actions → GitHub Pages.
 
+## Facts that change
+
+- **A new 2.541.x release:** set `jes_release` in `config.toml` (home page and `/jenkins/2.541/`),
+  and add a row to `data/updates.toml`.
+- **A new upgrade matrix:** point `matrix_data` in `content/jenkins-upgrade-matrix.md` at the new
+  JSON. The home page reads the upstream LTS and the line count from it.
+- **Anything else worth a line** (a release, a blog post): add it to the top of `data/updates.toml`,
+  the "Recent updates" list on the home page.
+
 ## For search engines and AI assistants
 
 - `static/llms.txt` is a hand-written summary for AI assistants and agents ([llmstxt.org](https://llmstxt.org/)).

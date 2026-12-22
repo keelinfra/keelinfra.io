@@ -1,0 +1,51 @@
+# Recent updates on the home page ("Recent updates"), newest first; the home
+# page shows the first six. Add a row for each release, new matrix or blog post,
+# with a link to where it is (a release, a page or a post). Facts only, the
+# same words as the release notes or the page.
+[[update]]
+date = "2026-12-22"
+project = "Upgrade matrix"
+title = "Recounted the 2.580.3 matrix to include plugins that load only partly"
+url = "/jenkins/upgrade-matrix/"
+
+[[update]]
+date = "2026-12-19"
+project = "Upgrade matrix"
+title = "Why core-only upgrades from 2.89.4 to 2.176.4 break: an old trilead-api"
+url = "/jenkins/upgrade-matrix/"
+
+[[update]]
+date = "2026-12-07"
+project = "Extended Security"
+title = "2.541.3-k5: Spring Framework and Spring Security updates, released the day they were found"
+url = "https://github.com/keelinfra/jenkins-extended-security/releases/tag/2.541.3-k5"
+
+[[update]]
+date = "2026-12-07"
+project = "Agent8"
+title = "Releases for Jenkins 2.580.3 and 2.593"
+url = "https://github.com/keelinfra/agent8/releases"
+
+[[update]]
+date = "2026-12-01"
+project = "Upgrade matrix"
+title = "Upgrade matrix for Jenkins 2.580.3, from every LTS line since 2.60.3"
+url = "/jenkins/upgrade-matrix/"
+
+[[update]]
+date = "2026-11-29"
+project = "jenkins-upgrade"
+title = "0.2.0: the new name, and check for the plugins a controller runs today"
+url = "https://github.com/keelinfra/jenkins-upgrade/releases/tag/v0.2.0"
+
+[[update]]
+date = "2026-11-19"
+project = "Extended Security"
+title = "2.541.3-k4: handlebars, lodash and Guava updates"
+url = "https://github.com/keelinfra/jenkins-extended-security/releases/tag/2.541.3-k4"
+
+[[update]]
+date = "2026-10-13"
+project = "Blog"
+title = "Jenkins requires Java 21. What happens to your AIX 7.1 and RHEL 6 build hosts?"
+url = "/blog/jenkins-java-21-aix-rhel6-build-hosts/"

@@ -11,7 +11,7 @@ subtitle = "Free and open source (Apache-2.0) · one static binary · the rehear
 +++
 
 Most upgrades only need the answer in the [upgrade matrix](/jenkins/upgrade-matrix/): which LTS
-lines can go straight to 2.580.2, which stops the others need, and the Java for each, with the
+lines can go straight to 2.580.3, which stops the others need, and the Java for each, with the
 data as JSON that you or an AI agent can follow. jenkins-upgrade is the tool that made
 it; use it when you want the same rehearsal for your own plugin list and configuration.
 

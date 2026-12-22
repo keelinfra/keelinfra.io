@@ -17,6 +17,10 @@ smart_punctuation = false
 github = "https://github.com/keelinfra"
 email = "hello@keelinfra.io"
 og_image_default = "/assets/social-preview.png"
+# The latest Extended Security for Jenkins 2.541.x release, shown on the home
+# page and on /jenkins/2.541/. Update it with each release. The current
+# upstream LTS comes from the upgrade matrix data (content/jenkins-upgrade-matrix.md).
+jes_release = "2.541.3-k5"
 # Google Analytics 4 measurement ID (property "keelinfra.io"). Empty disables
 # the tag.
 ga_measurement_id = "G-1MWBKHTZMP"
