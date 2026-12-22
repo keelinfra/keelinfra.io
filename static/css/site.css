@@ -268,7 +268,6 @@ footer .legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
 .chip.exp{background:var(--chip-exp-bg);color:var(--chip-exp-ink)}
 .chip.exp::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
 .tag{font-family:var(--mono);font-size:12.5px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--tag-kc-bg);color:var(--tag-kc-ink)}
-.tag.agent8{background:var(--chip-exp-bg);color:var(--chip-exp-ink)}
 
 /* home: product cards */
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
@@ -306,12 +305,15 @@ footer .legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
 .help-card p{font-size:15px;color:var(--muted)}
 .help-card .textlink{margin-top:6px;font-size:15px}
 
-/* blog cards */
-.post-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:24px}
-.post-cards a{text-decoration:none;display:flex;flex-direction:column;gap:8px}
-.post-cards .meta{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.post-cards h3{font-size:18px;line-height:1.35}
-.post-cards a:hover h3{color:var(--accent)}
+/* home: recent updates */
+.updates{list-style:none;margin:16px 0 0;padding:0}
+.updates li{display:grid;grid-template-columns:7.5em 10.5em 1fr;gap:20px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.updates li:last-child{border-bottom:0}
+.updates time,.updates .u-proj{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.updates .u-proj{color:var(--accent)}
+.updates a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.45}
+.updates a:hover{color:var(--accent)}
+@media(max-width:720px){.updates li{grid-template-columns:auto 1fr;gap:2px 14px}.updates a{grid-column:1/-1}}
 
 /* product page: hero with terminal */
 .hero-split{display:flex;gap:48px;flex-wrap:wrap;align-items:center}

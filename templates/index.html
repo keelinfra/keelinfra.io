@@ -1,6 +1,17 @@
 {% extends "base.html" %}
 
 {% block content %}
+{#- Versions shown on this page come from data, not from this template: the
+    upstream LTS and the matrix numbers from the current upgrade matrix JSON,
+    the 2.541.x release from config.extra.jes_release. -#}
+{%- set mx_page = get_page(path="jenkins-upgrade-matrix.md") -%}
+{%- set mx = load_data(path=mx_page.extra.matrix_data) -%}
+{%- set_global mx_lines = 0 -%}{%- set_global mx_first = "" -%}{%- set_global mx_last = "" -%}
+{%- for r in mx.rows -%}{%- if r.top == 300 -%}
+{%- set_global mx_lines = mx_lines + 1 -%}{%- if mx_lines == 1 %}{% set_global mx_first = r.from %}{% endif %}{%- set_global mx_last = r.from -%}
+{%- endif -%}{%- endfor -%}
+{%- set lts = mx.to -%}
+{%- set kver = config.extra.jes_release -%}
 <header class="hero home-hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -26,13 +37,13 @@
         <circle class="l-node" cx="410" cy="60" r="6"/>
         <text class="l-ver" x="110" y="44" text-anchor="middle">2.541.3</text>
         <text class="l-ver" x="270" y="44" text-anchor="middle">2.555.1</text>
-        <text class="l-ver" x="410" y="44" text-anchor="middle">2.580.2</text>
+        <text class="l-ver" x="410" y="44" text-anchor="middle">{{ lts }}</text>
         <path class="l-k" d="M110 66C110 128 140 150 190 150H462"/>
         <circle class="l-kdot" cx="250" cy="150" r="5"/>
         <circle class="l-kdot" cx="330" cy="150" r="5"/>
         <circle class="l-kring" cx="410" cy="150" r="10"/>
         <circle class="l-kdot" cx="410" cy="150" r="5"/>
-        <text class="l-kver" x="410" y="132" text-anchor="middle">2.541.3-k4</text>
+        <text class="l-kver" x="410" y="132" text-anchor="middle">{{ kver }}</text>
         <text class="l-title" x="150" y="182">keelinfra 2.541.x, still on Java 17</text>
         <text class="l-sub" x="150" y="201">with the core security fixes released after it</text>
         <path class="l-rule" d="M0 232H480"/>
@@ -52,7 +63,7 @@
         <text class="l-ctlk" x="408" y="324" text-anchor="middle">controller</text>
         <text class="l-ctlv" x="408" y="346" text-anchor="middle">Java 21</text>
       </svg>
-      <figcaption id="lines-cap" class="sr-only">Upstream Jenkins moves from 2.541.3 on Java 17 to 2.555.1 and 2.580.2 on Java 21 only. keelinfra's 2.541.x line branches off at 2.541.3 and stays on Java 17 with later core security fixes, now at 2.541.3-k4. Below, build hosts on AIX, Solaris and HP-UX keep Java 8 and connect to a Java 21 controller through Agent8.</figcaption>
+      <figcaption id="lines-cap" class="sr-only">Upstream Jenkins moves from 2.541.3 on Java 17 to 2.555.1 and {{ lts }} on Java 21 only. keelinfra's 2.541.x line branches off at 2.541.3 and stays on Java 17 with later core security fixes, now at {{ kver }}. Below, build hosts on AIX, Solaris and HP-UX keep Java 8 and connect to a Java 21 controller through Agent8.</figcaption>
     </figure>
   </div>
 </header>
@@ -73,7 +84,7 @@
           </div>
         </div>
         <div class="chips">
-          <span class="chip ok">Released</span>
+          <span class="chip ok">Released · {{ kver }}</span>
           <span class="chip">Not an official Jenkins release</span>
         </div>
         <p class="pitch">Jenkins 2.541.3, the last LTS that runs on Java 17, with the core security
@@ -124,10 +135,10 @@
         <div class="chips">
           <span class="chip ok">Published</span>
         </div>
-        <p class="pitch">Which Jenkins LTS lines can go straight to 2.580.2, and which need to stop on
+        <p class="pitch">Which Jenkins LTS lines can go straight to {{ lts }}, and which need to stop on
         the way, from 328 rehearsed starts.</p>
         <ul class="checks">
-          <li>38 LTS lines, from 2.60.3 to 2.568.3</li>
+          <li>{{ mx_lines }} LTS lines, from {{ mx_first }} to {{ mx_last }}</li>
           <li>The 100 and the 300 most installed plugins</li>
           <li>Core-only and stepped upgrades, with the Java for each step</li>
         </ul>
@@ -225,23 +236,22 @@
   </div>
 </section>
 
-{% set blog = get_section(path="blog/_index.md") %}
-{% if blog.pages | length > 0 %}
+{%- set updates = load_data(path="data/updates.toml") %}
 <section id="writing" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
-      <h2>From the blog</h2>
-      <a href="/blog/">All posts →</a>
+      <h2>Recent updates</h2>
+      <a href="/blog/">Blog →</a>
     </div>
-    <div class="post-cards">
-      {% for post in blog.pages %}{% if loop.index <= 3 %}
-      <a href="{{ post.permalink | safe }}">
-        <div class="meta">{% if post.title is containing(pat="Jenkins") %}<span class="tag agent8">Agent8</span>{% endif %}{{ post.date | date(format="%Y-%m-%d") }}</div>
-        <h3>{{ post.title }}</h3>
-      </a>
-      {% endif %}{% endfor %}
-    </div>
+    <ol class="updates">
+      {%- for u in updates.update %}{% if loop.index <= 6 %}
+      <li>
+        <time datetime="{{ u.date }}">{{ u.date }}</time>
+        <span class="u-proj">{{ u.project }}</span>
+        <a href="{{ u.url }}">{{ u.title }}</a>
+      </li>
+      {%- endif %}{% endfor %}
+    </ol>
   </div>
 </section>
-{% endif %}
 {% endblock %}
